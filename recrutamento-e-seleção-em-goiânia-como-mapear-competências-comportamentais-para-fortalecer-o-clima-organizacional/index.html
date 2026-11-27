@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recrutamento e Seleção em Goiânia: Como Mapear Competências Comportamentais para Fortalecer o Clima Organizacional - Louca por Cosméticos</title>
+    <meta name="description" content="">
+    
+    
+    <link rel="canonical" href="https://loucaporcosmeticos.com.br/recrutamento-e-seleção-em-goiânia-como-mapear-competências-comportamentais-para-fortalecer-o-clima-organizacional/" />
+    
+    
+    
+    
+    <link rel="icon" href="/static/uploads/logo-2.JPG" type="image/x-icon">
+    <link rel="apple-touch-icon" href="/static/uploads/logo-2.JPG">
+    
+
+    <link rel="stylesheet" href="/themes/gshow_pop_v2/assets/css/style.css?v=2.0">
+    <!-- Bootstrap Icons (Usado internamente pelo CMS e para redes sociais) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Algumas lógicas do CMS dependem de classes Bootstrap puras (RaioX). Injetamos a versão ultra-leve do bootstrap apenas para os blocos do CMS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Sistema de Paletas de Cores -->
+    
+    <style>
+        :root {
+            --accent-color: #6f42c1 !important;
+            --accent-hover: #59359a !important;
+            --accent-dark: #472a7b !important;
+        }
+    </style>
+    
+
+    
+</head>
+<body>
+<header class="gs-header">
+    <div class="gs-header__container">
+        <!-- Lado Esquerdo -->
+        <div class="gs-header__left">
+            <button class="gs-header__menu-btn" id="gs-menu-toggle" aria-label="Abrir Menu">
+                <i class="bi bi-list"></i>
+                <span class="gs-header__menu-text">MENU</span>
+            </button>
+
+            <a href="/" class="gs-header__logo">
+                
+                    <img src="/static/uploads/logo.JPG" alt="Louca por Cosméticos">
+                
+            </a>
+        </div>
+
+        <!-- Centro: Nome do Site com fonte fina -->
+        <a href="/" class="gs-header__center">
+            Louca por Cosméticos
+        </a>
+
+        <!-- Lado Direito: Buscar -->
+        <div class="gs-header__right">
+            <button class="gs-header__right-item" id="gs-search-toggle" aria-label="Pesquisar" style="background:none; border:none; color:#fff;">
+                <i class="bi bi-search"></i>
+                <span style="text-transform: uppercase;">Buscar</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Overlay de Busca (Search Modal) -->
+<div class="gs-search-overlay" id="gs-search-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:9999; padding:2rem;">
+    <button id="gs-search-close" style="position:absolute; top:20px; right:30px; background:none; border:none; color:#fff; font-size:2rem; cursor:pointer;"><i class="bi bi-x-lg"></i></button>
+    <div style="max-width:600px; margin: 4rem auto 0; text-align:center;">
+        <input type="text" id="gs-search-input" placeholder="O que você está procurando?" style="width:100%; padding:1rem; font-size:1.5rem; border:none; border-bottom:2px solid var(--accent-color); background:transparent; color:#fff; outline:none; font-family:var(--font-ui);">
+        <div id="gs-search-results" style="margin-top:2rem; text-align:left; max-height:60vh; overflow-y:auto; font-family:var(--font-ui);"></div>
+    </div>
+</div>
+
+<!-- Sub-Barra de Categoria (Rosa Escuro) -->
+<div class="gs-header__subbar">
+    
+        <a href="/categoria/moda/" style="color:#ffffff;">Moda</a>
+    
+</div>
+
+<!-- Overlay Escuro do Menu -->
+<div class="gs-overlay" id="gs-overlay"></div>
+
+<!-- Menu Oculto (Offcanvas) -->
+<nav class="gs-nav-offcanvas" id="gs-offcanvas">
+    <button class="gs-nav-offcanvas__close" id="gs-menu-close" aria-label="Fechar Menu">
+        <i class="bi bi-x-lg"></i>
+    </button>
+    <br><br>
+    
+        <a href="/">INÍCIO</a>
+        
+            <a href="/categoria/beleza/">Beleza</a>
+        
+            <a href="/categoria/moda/">Moda</a>
+        
+    
+</nav>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // --- MENU HAMBURGUER LOGIC ---
+        const toggleBtn = document.getElementById('gs-menu-toggle');
+        const closeBtn = document.getElementById('gs-menu-close');
+        const offcanvas = document.getElementById('gs-offcanvas');
+        const overlay = document.getElementById('gs-overlay');
+
+        function openMenu() {
+            offcanvas.classList.add('open');
+            overlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMenu() {
+            offcanvas.classList.remove('open');
+            overlay.classList.remove('open');
+            document.body.style.overflow = 'auto';
+        }
+
+        if (toggleBtn) toggleBtn.addEventListener('click', openMenu);
+        if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+        if (overlay) overlay.addEventListener('click', closeMenu);
+
+        // --- SEARCH LOGIC ---
+        const searchToggle = document.getElementById('gs-search-toggle');
+        const searchOverlay = document.getElementById('gs-search-overlay');
+        const searchClose = document.getElementById('gs-search-close');
+        const searchInput = document.getElementById('gs-search-input');
+        const searchResults = document.getElementById('gs-search-results');
+        let postsData = [];
+
+        if (searchToggle && searchOverlay) {
+            searchToggle.addEventListener('click', function() {
+                searchOverlay.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+                searchInput.focus();
+                
+                // Fetch posts.json only once
+                if (postsData.length === 0) {
+                    fetch('/posts.json')
+                        .then(response => response.json())
+                        .then(data => { postsData = data; })
+                        .catch(err => console.error('Erro ao carregar pesquisa', err));
+                }
+            });
+            
+            searchClose.addEventListener('click', function() {
+                searchOverlay.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+            
+            searchInput.addEventListener('input', function(e) {
+                const query = e.target.value.toLowerCase();
+                searchResults.innerHTML = '';
+                if (query.length < 2) return;
+                
+                const filtered = postsData.filter(post => post.title.toLowerCase().includes(query));
+                
+                if (filtered.length === 0) {
+                    searchResults.innerHTML = '<p style="color:#aaa; text-align:center; padding:1rem;">Nenhum resultado encontrado.</p>';
+                    return;
+                }
+                
+                filtered.forEach(post => {
+                    const link = document.createElement('a');
+                    link.href = '/' + post.slug + '/';
+                    link.style.display = 'flex';
+                    link.style.gap = '15px';
+                    link.style.alignItems = 'center';
+                    link.style.padding = '10px 0';
+                    link.style.borderBottom = '1px solid #333';
+                    link.style.color = '#fff';
+                    link.style.textDecoration = 'none';
+                    
+                    let imgHtml = post.image ? `<img src="${post.image}" style="width:60px; height:60px; object-fit:cover; border-radius:4px;">` : `<div style="width:60px; height:60px; background:#444; border-radius:4px;"></div>`;
+                    
+                    link.innerHTML = imgHtml + `<div><div style="font-size:0.8rem; color:#aaa;">${post.date || ''}</div><div style="font-weight:700;">${post.title}</div></div>`;
+                    searchResults.appendChild(link);
+                });
+            });
+        }
+    });
+</script>
+
+<main class="container" style="padding-top: 3rem;">
+    <article>
+        <header class="post-header">
+            
+            <h1 class="post-title">Recrutamento e Seleção em Goiânia: Como Mapear Competências Comportamentais para Fortalecer o Clima Organizacional</h1>
+            
+            
+
+            <div class="post-meta" style="margin-top: 1rem; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); padding: 1rem 0; max-width: 760px; margin-left: auto; margin-right: auto;">
+                
+                    <div style="display: flex; align-items: center; gap: 0.5rem; justify-content: center;">
+                        
+                            <i class="bi bi-person-circle" style="font-size: 2rem; color: var(--text-muted);"></i>
+                        
+                        <span style="font-weight: 700; color: var(--text-main);">Por <a href="/autor/ana-beatriz/" style="color: var(--accent-color);">Ana Beatriz</a></span>
+                    </div>
+                
+                <div style="display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1rem; flex: 1 1 auto;">
+                    <time datetime="2026-10-09" style="color: var(--text-muted);">
+                        09/10/2026 14:18
+                    </time>
+                    <div style="display: flex; gap: 15px; font-size: 1.3rem; color: var(--accent-color);">
+                        
+                        
+                        
+                        
+                        
+                        
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        
+            <figure class="post-featured-image">
+                <img src="/static/uploads/recrutamento-e-selecao-em-goiania-como-mapear-competencias-comportamentais-para-fortalecer-o-clima-organizacional.webp?v=1791555518" alt="Recrutamento e Seleção em Goiânia: Como Mapear Competências Comportamentais para Fortalecer o Clima Organizacional">
+            </figure>
+        
+
+        
+
+        <div class="post-content">
+            <p>O ambiente corporativo atual exige cada vez mais que as empresas valorizem n&atilde;o apenas as habilidades t&eacute;cnicas dos colaboradores, mas tamb&eacute;m as compet&ecirc;ncias comportamentais que influenciam diretamente a cultura e o clima organizacional. Em um mercado competitivo como o de Goi&acirc;nia, onde o desenvolvimento econ&ocirc;mico e a diversidade de setores v&ecirc;m crescendo rapidamente, o <a href="https://se7e.cnt.br/site/pagina-adicional/60/recrutamento-e-selecao-em-goiania" target="_blank" rel="noopener">recrutamento e sele&ccedil;&atilde;o em Goi&acirc;nia</a> precisa ser estrat&eacute;gico e alinhado ao perfil comportamental ideal para cada fun&ccedil;&atilde;o.</p>
+<p>A ado&ccedil;&atilde;o de processos que identificam e avaliam essas compet&ecirc;ncias comportamentais garante que as equipes sejam formadas por profissionais que n&atilde;o apenas desempenham suas fun&ccedil;&otilde;es, mas que tamb&eacute;m promovem um ambiente harmonioso, produtivo e motivador. Este texto aborda as melhores pr&aacute;ticas para mapear essas compet&ecirc;ncias durante o processo seletivo, com foco na import&acirc;ncia do alinhamento cultural e seu impacto positivo no clima organizacional.</p>
+<h2>A Import&acirc;ncia Do Mapeamento De Compet&ecirc;ncias Comportamentais</h2>
+<h3>O que s&atilde;o compet&ecirc;ncias comportamentais?</h3>
+<p>As <strong>compet&ecirc;ncias comportamentais</strong> referem-se ao conjunto de caracter&iacute;sticas pessoais, atitudes, valores e habilidades sociais que influenciam o comportamento do indiv&iacute;duo no ambiente de trabalho. Elas abrangem aspectos como comunica&ccedil;&atilde;o, lideran&ccedil;a, adaptabilidade, trabalho em equipe, resili&ecirc;ncia e proatividade.</p>
+<p>Enquanto as compet&ecirc;ncias t&eacute;cnicas s&atilde;o essenciais para a execu&ccedil;&atilde;o das tarefas, as compet&ecirc;ncias comportamentais determinam como o colaborador interage com colegas, gerentes e clientes, contribuindo para a constru&ccedil;&atilde;o de uma cultura organizacional positiva.</p>
+<h3>Impacto no clima organizacional</h3>
+<p>O clima organizacional &eacute; o reflexo do ambiente emocional e psicol&oacute;gico que prevalece dentro da empresa. Ele afeta diretamente a motiva&ccedil;&atilde;o, o engajamento e a produtividade dos colaboradores. Quando o processo de sele&ccedil;&atilde;o considera as compet&ecirc;ncias comportamentais, &eacute; poss&iacute;vel formar equipes mais coesas e alinhadas aos valores da organiza&ccedil;&atilde;o, o que reduz conflitos internos e aumenta a satisfa&ccedil;&atilde;o no trabalho.</p>
+<p>Al&eacute;m disso, um clima organizacional saud&aacute;vel fortalece a reten&ccedil;&atilde;o de talentos e melhora a reputa&ccedil;&atilde;o da empresa no mercado, fatores essenciais para o crescimento sustent&aacute;vel.</p>
+<h2>Estrat&eacute;gias Para Mapear Compet&ecirc;ncias Comportamentais Durante O Processo Seletivo</h2>
+<h3>1. Defini&ccedil;&atilde;o clara do perfil comportamental desejado</h3>
+<p>Antes de iniciar qualquer processo de contrata&ccedil;&atilde;o, &eacute; fundamental que a empresa defina quais s&atilde;o as <strong>compet&ecirc;ncias comportamentais essenciais</strong> para o cargo e para a cultura organizacional. Essa defini&ccedil;&atilde;o pode ser feita por meio de:</p>
+<p>- An&aacute;lise das fun&ccedil;&otilde;es e responsabilidades do cargo;</p>
+<p>- Entrevistas com gestores e colaboradores para entender as demandas comportamentais;</p>
+<p>- Levantamento dos valores e miss&atilde;o da empresa.</p>
+<p>Ter esse perfil claro facilita a elabora&ccedil;&atilde;o de crit&eacute;rios para avalia&ccedil;&atilde;o e garante que os candidatos selecionados estejam alinhados com as expectativas organizacionais.</p>
+<h3>2. Utiliza&ccedil;&atilde;o de ferramentas psicom&eacute;tricas e assessments comportamentais</h3>
+<p>As ferramentas psicom&eacute;tricas s&atilde;o m&eacute;todos reconhecidos para avaliar caracter&iacute;sticas comportamentais de forma objetiva. Elas auxiliam na identifica&ccedil;&atilde;o de tra&ccedil;os como lideran&ccedil;a, capacidade de trabalhar sob press&atilde;o, empatia, entre outros.</p>
+<p>Exemplos comuns incluem testes de personalidade baseados em modelos como o Big Five e avalia&ccedil;&otilde;es espec&iacute;ficas para medir compet&ecirc;ncias como intelig&ecirc;ncia emocional e perfil comportamental.</p>
+<p>Esses instrumentos devem ser aplicados por profissionais capacitados, garantindo a interpreta&ccedil;&atilde;o correta dos resultados e o uso &eacute;tico das informa&ccedil;&otilde;es.</p>
+<h3>3. Entrevistas estruturadas focadas em compet&ecirc;ncias</h3>
+<p>As entrevistas comportamentais s&atilde;o uma t&eacute;cnica eficaz para mapear compet&ecirc;ncias. Diferentemente das entrevistas tradicionais, elas s&atilde;o baseadas em perguntas que buscam evidenciar comportamentos passados do candidato em situa&ccedil;&otilde;es espec&iacute;ficas.</p>
+<p>Perguntas do tipo <strong>STAR</strong> (Situa&ccedil;&atilde;o, Tarefa, A&ccedil;&atilde;o e Resultado) ajudam a entender como o candidato agiu diante de desafios, conflitos ou oportunidades, oferecendo insights valiosos sobre seu perfil comportamental.</p>
+<h3>4. Din&acirc;micas de grupo e simula&ccedil;&otilde;es</h3>
+<p>Para cargos que demandam habilidades interpessoais e trabalho em equipe, din&acirc;micas e simula&ccedil;&otilde;es podem ser decisivas. Essas atividades permitem observar diretamente as atitudes, a capacidade de colabora&ccedil;&atilde;o e resolu&ccedil;&atilde;o de problemas dos candidatos.</p>
+<p>Al&eacute;m disso, esse m&eacute;todo ajuda a identificar l&iacute;deres naturais, talentos para media&ccedil;&atilde;o de conflitos e profissionais que se adaptam rapidamente a mudan&ccedil;as.</p>
+<h3>5. Feedback e an&aacute;lise multidimensional</h3>
+<p>O mapeamento eficaz das compet&ecirc;ncias comportamentais deve considerar diferentes fontes de informa&ccedil;&atilde;o. A participa&ccedil;&atilde;o de gestores, membros do RH e, quando poss&iacute;vel, futuros colegas de equipe, contribui para uma avalia&ccedil;&atilde;o mais completa e precisa.</p>
+<p>O feedback coletivo sobre os candidatos permite minimizar vieses e garantir que a escolha final seja a que melhor atende tanto &agrave;s necessidades t&eacute;cnicas quanto comportamentais da empresa.</p>
+<h2>Como Fortalecer O Clima Organizacional Com A Sele&ccedil;&atilde;o Adequada</h2>
+<h3>Alinhamento entre valores pessoais e organizacionais</h3>
+<p>Um dos principais fatores que influenciam o clima &eacute; a congru&ecirc;ncia entre os valores do colaborador e os da empresa. Durante o processo seletivo, &eacute; essencial que o candidato compreenda e compartilhe a miss&atilde;o, vis&atilde;o e valores da organiza&ccedil;&atilde;o.</p>
+<p>Esse alinhamento promove maior engajamento, senso de pertencimento e compromisso com os objetivos coletivos, elementos-chave para um ambiente de trabalho positivo.</p>
+<h3>Promo&ccedil;&atilde;o da diversidade comportamental</h3>
+<p>Embora o alinhamento cultural seja importante, valorizar a diversidade de perfis comportamentais tamb&eacute;m contribui para um clima organizacional rico e din&acirc;mico. Diferentes estilos de pensamento e formas de agir podem ampliar a criatividade, a inova&ccedil;&atilde;o e a capacidade de resolver problemas.</p>
+<p>Portanto, o mapeamento deve identificar compet&ecirc;ncias que complementem a equipe existente, criando um equil&iacute;brio saud&aacute;vel entre estabilidade e diversidade.</p>
+<h3>Desenvolvimento cont&iacute;nuo e feedback</h3>
+<p>O processo de sele&ccedil;&atilde;o &eacute; apenas o ponto inicial para fortalecer o clima organizacional. A empresa deve investir no desenvolvimento cont&iacute;nuo das compet&ecirc;ncias comportamentais por meio de treinamentos, coaching e avalia&ccedil;&otilde;es peri&oacute;dicas.</p>
+<p>Al&eacute;m disso, a pr&aacute;tica de feedback constante ajuda a manter a comunica&ccedil;&atilde;o aberta e a ajustar comportamentos que possam impactar negativamente o ambiente de trabalho.</p>
+<h2>Desafios E Solu&ccedil;&otilde;es Na Implementa&ccedil;&atilde;o Do Mapeamento Comportamental Em Goi&acirc;nia</h2>
+<h3>Desafios comuns</h3>
+<p>- <strong>Resist&ecirc;ncia cultural:</strong> Muitas empresas ainda privilegiam apenas as habilidades t&eacute;cnicas, subestimando a import&acirc;ncia das compet&ecirc;ncias comportamentais.</p>
+<p>- <strong>Falta de conhecimento especializado:</strong> O uso correto de ferramentas psicom&eacute;tricas requer treinamento e experi&ecirc;ncia, o que pode ser uma barreira para pequenas e m&eacute;dias empresas.</p>
+<p>- <strong>Vieses inconscientes:</strong> Avalia&ccedil;&otilde;es subjetivas podem levar a decis&otilde;es baseadas em prefer&ecirc;ncias pessoais, afetando a diversidade e a justi&ccedil;a do processo.</p>
+<h3>Solu&ccedil;&otilde;es pr&aacute;ticas</h3>
+<p>- <strong>Capacita&ccedil;&atilde;o da equipe de RH:</strong> Investir em forma&ccedil;&atilde;o para que os profissionais do setor saibam aplicar e interpretar as ferramentas comportamentais.</p>
+<p>- <strong>Consultoria especializada:</strong> Contratar empresas ou consultores com experi&ecirc;ncia em avalia&ccedil;&atilde;o comportamental para apoiar o processo.</p>
+<p>- <strong>Padroniza&ccedil;&atilde;o dos processos:</strong> Criar protocolos claros para entrevistas, din&acirc;micas e avalia&ccedil;&otilde;es, reduzindo a subjetividade e promovendo a transpar&ecirc;ncia.</p>
+<h2>O Papel Da Tecnologia No Recrutamento Moderno</h2>
+<h3>Sistemas de gest&atilde;o de talentos (ATS)</h3>
+<p>Softwares especializados ajudam a organizar curr&iacute;culos, registrar etapas do processo seletivo e armazenar dados sobre compet&ecirc;ncias dos candidatos. Com essas ferramentas, &eacute; poss&iacute;vel filtrar perfis que atendam aos crit&eacute;rios comportamentais definidos, otimizando o tempo e aumentando a assertividade.</p>
+<h3>Intelig&ecirc;ncia artificial e an&aacute;lise preditiva</h3>
+<p>Algumas solu&ccedil;&otilde;es avan&ccedil;adas utilizam intelig&ecirc;ncia artificial para analisar padr&otilde;es comportamentais em respostas e intera&ccedil;&otilde;es digitais, antecipando o perfil de candidatos e sua adequa&ccedil;&atilde;o &agrave; cultura organizacional.</p>
+<p>Essas tecnologias trazem maior precis&atilde;o e agilidade, mas devem ser usadas como suporte ao julgamento humano, e n&atilde;o como substitutos.</p>
+<h2>Conclus&atilde;o</h2>
+<p>O fortalecimento do clima organizacional passa necessariamente pela escolha de profissionais que n&atilde;o apenas possuam as compet&ecirc;ncias t&eacute;cnicas exigidas, mas que tamb&eacute;m demonstrem comportamentos alinhados aos valores e objetivos da empresa. O processo de <strong>recrutamento e sele&ccedil;&atilde;o em Goi&acirc;nia</strong> ganha uma dimens&atilde;o estrat&eacute;gica quando o mapeamento das compet&ecirc;ncias comportamentais &eacute; incorporado, gerando equipes mais engajadas, colaborativas e resilientes.</p>
+<p>Investir em m&eacute;todos estruturados de avalia&ccedil;&atilde;o, capacita&ccedil;&atilde;o da equipe de RH e tecnologias adequadas contribui para uma sele&ccedil;&atilde;o mais eficaz, capaz de promover um ambiente de trabalho saud&aacute;vel e produtivo. O resultado &eacute; uma organiza&ccedil;&atilde;o mais competitiva, preparada para enfrentar os desafios do mercado com talento humano alinhado e motivado.</p>
+        </div>
+
+        
+    </article>
+</main>
+
+<footer class="gs-footer">
+    <div class="container">
+        <div class="gs-footer__social">
+            
+            
+            
+            
+        </div>
+        
+        <ul class="gs-footer__menu">
+            
+        </ul>
+        
+        
+        <div class="gs-footer__copyright">
+            <p>@2026</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Carrossel nativo simplificado (substituto das chamadas de script originais caso tenha blocos CMS)
+    document.addEventListener('DOMContentLoaded', function() {
+        document.body.addEventListener('click', function(e) {
+            const btnPrev = e.target.closest('.btn-carousel-prev');
+            if (btnPrev) {
+                const wrapper = btnPrev.closest('div[id^="carrossel-"]');
+                const track = wrapper.querySelector('.dsc-track');
+                const item = track.querySelector('.dsc-item');
+                if (track && item) {
+                    const scrollAmount = item.offsetWidth + 20;
+                    if (track.scrollLeft <= 5) { track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' }); } 
+                    else { track.scrollBy({ left: -scrollAmount, behavior: 'smooth' }); }
+                }
+                return;
+            }
+            const btnNext = e.target.closest('.btn-carousel-next');
+            if (btnNext) {
+                const wrapper = btnNext.closest('div[id^="carrossel-"]');
+                const track = wrapper.querySelector('.dsc-track');
+                const item = track.querySelector('.dsc-item');
+                if (track && item) {
+                    const scrollAmount = item.offsetWidth + 20;
+                    if (track.scrollLeft + track.offsetWidth >= track.scrollWidth - 5) { track.scrollTo({ left: 0, behavior: 'smooth' }); } 
+                    else { track.scrollBy({ left: scrollAmount, behavior: 'smooth' }); }
+                }
+                return;
+            }
+        });
+    });
+</script>
+</body>
+</html>
