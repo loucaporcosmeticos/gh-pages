@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Erros Comuns ao Aplicar Perfume Masculino que Reduzem a Projeção na Pele - Louca por Cosméticos</title>
+    <meta name="description" content="">
+    
+    
+    <link rel="canonical" href="https://loucaporcosmeticos.com.br/erros-comuns-ao-aplicar-perfume-masculino-que-reduzem-a-projecao-na-pele/" />
+    
+    
+    
+    
+    <link rel="icon" href="/static/uploads/logo-2.JPG" type="image/x-icon">
+    <link rel="apple-touch-icon" href="/static/uploads/logo-2.JPG">
+    
+
+    <link rel="stylesheet" href="/themes/gshow_pop_v2/assets/css/style.css?v=2.0">
+    <!-- Bootstrap Icons (Usado internamente pelo CMS e para redes sociais) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Algumas lógicas do CMS dependem de classes Bootstrap puras (RaioX). Injetamos a versão ultra-leve do bootstrap apenas para os blocos do CMS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Sistema de Paletas de Cores -->
+    
+    <style>
+        :root {
+            --accent-color: #6f42c1 !important;
+            --accent-hover: #59359a !important;
+            --accent-dark: #472a7b !important;
+        }
+    </style>
+    
+
+    
+</head>
+<body>
+<header class="gs-header">
+    <div class="gs-header__container">
+        <!-- Lado Esquerdo -->
+        <div class="gs-header__left">
+            <button class="gs-header__menu-btn" id="gs-menu-toggle" aria-label="Abrir Menu">
+                <i class="bi bi-list"></i>
+                <span class="gs-header__menu-text">MENU</span>
+            </button>
+
+            <a href="/" class="gs-header__logo">
+                
+                    <img src="/static/uploads/logo.JPG" alt="Louca por Cosméticos">
+                
+            </a>
+        </div>
+
+        <!-- Centro: Nome do Site com fonte fina -->
+        <a href="/" class="gs-header__center">
+            Louca por Cosméticos
+        </a>
+
+        <!-- Lado Direito: Buscar -->
+        <div class="gs-header__right">
+            <button class="gs-header__right-item" id="gs-search-toggle" aria-label="Pesquisar" style="background:none; border:none; color:#fff;">
+                <i class="bi bi-search"></i>
+                <span style="text-transform: uppercase;">Buscar</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Overlay de Busca (Search Modal) -->
+<div class="gs-search-overlay" id="gs-search-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:9999; padding:2rem;">
+    <button id="gs-search-close" style="position:absolute; top:20px; right:30px; background:none; border:none; color:#fff; font-size:2rem; cursor:pointer;"><i class="bi bi-x-lg"></i></button>
+    <div style="max-width:600px; margin: 4rem auto 0; text-align:center;">
+        <input type="text" id="gs-search-input" placeholder="O que você está procurando?" style="width:100%; padding:1rem; font-size:1.5rem; border:none; border-bottom:2px solid var(--accent-color); background:transparent; color:#fff; outline:none; font-family:var(--font-ui);">
+        <div id="gs-search-results" style="margin-top:2rem; text-align:left; max-height:60vh; overflow-y:auto; font-family:var(--font-ui);"></div>
+    </div>
+</div>
+
+<!-- Sub-Barra de Categoria (Rosa Escuro) -->
+<div class="gs-header__subbar">
+    
+        <a href="/categoria/beleza/" style="color:#ffffff;">Beleza</a>
+    
+</div>
+
+<!-- Overlay Escuro do Menu -->
+<div class="gs-overlay" id="gs-overlay"></div>
+
+<!-- Menu Oculto (Offcanvas) -->
+<nav class="gs-nav-offcanvas" id="gs-offcanvas">
+    <button class="gs-nav-offcanvas__close" id="gs-menu-close" aria-label="Fechar Menu">
+        <i class="bi bi-x-lg"></i>
+    </button>
+    <br><br>
+    
+        <a href="/">INÍCIO</a>
+        
+            <a href="/categoria/beleza/">Beleza</a>
+        
+            <a href="/categoria/moda/">Moda</a>
+        
+    
+</nav>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // --- MENU HAMBURGUER LOGIC ---
+        const toggleBtn = document.getElementById('gs-menu-toggle');
+        const closeBtn = document.getElementById('gs-menu-close');
+        const offcanvas = document.getElementById('gs-offcanvas');
+        const overlay = document.getElementById('gs-overlay');
+
+        function openMenu() {
+            offcanvas.classList.add('open');
+            overlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMenu() {
+            offcanvas.classList.remove('open');
+            overlay.classList.remove('open');
+            document.body.style.overflow = 'auto';
+        }
+
+        if (toggleBtn) toggleBtn.addEventListener('click', openMenu);
+        if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+        if (overlay) overlay.addEventListener('click', closeMenu);
+
+        // --- SEARCH LOGIC ---
+        const searchToggle = document.getElementById('gs-search-toggle');
+        const searchOverlay = document.getElementById('gs-search-overlay');
+        const searchClose = document.getElementById('gs-search-close');
+        const searchInput = document.getElementById('gs-search-input');
+        const searchResults = document.getElementById('gs-search-results');
+        let postsData = [];
+
+        if (searchToggle && searchOverlay) {
+            searchToggle.addEventListener('click', function() {
+                searchOverlay.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+                searchInput.focus();
+                
+                // Fetch posts.json only once
+                if (postsData.length === 0) {
+                    fetch('/posts.json')
+                        .then(response => response.json())
+                        .then(data => { postsData = data; })
+                        .catch(err => console.error('Erro ao carregar pesquisa', err));
+                }
+            });
+            
+            searchClose.addEventListener('click', function() {
+                searchOverlay.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+            
+            searchInput.addEventListener('input', function(e) {
+                const query = e.target.value.toLowerCase();
+                searchResults.innerHTML = '';
+                if (query.length < 2) return;
+                
+                const filtered = postsData.filter(post => post.title.toLowerCase().includes(query));
+                
+                if (filtered.length === 0) {
+                    searchResults.innerHTML = '<p style="color:#aaa; text-align:center; padding:1rem;">Nenhum resultado encontrado.</p>';
+                    return;
+                }
+                
+                filtered.forEach(post => {
+                    const link = document.createElement('a');
+                    link.href = '/' + post.slug + '/';
+                    link.style.display = 'flex';
+                    link.style.gap = '15px';
+                    link.style.alignItems = 'center';
+                    link.style.padding = '10px 0';
+                    link.style.borderBottom = '1px solid #333';
+                    link.style.color = '#fff';
+                    link.style.textDecoration = 'none';
+                    
+                    let imgHtml = post.image ? `<img src="${post.image}" style="width:60px; height:60px; object-fit:cover; border-radius:4px;">` : `<div style="width:60px; height:60px; background:#444; border-radius:4px;"></div>`;
+                    
+                    link.innerHTML = imgHtml + `<div><div style="font-size:0.8rem; color:#aaa;">${post.date || ''}</div><div style="font-weight:700;">${post.title}</div></div>`;
+                    searchResults.appendChild(link);
+                });
+            });
+        }
+    });
+</script>
+
+<main class="container" style="padding-top: 3rem;">
+    <article>
+        <header class="post-header">
+            
+            <h1 class="post-title">Erros Comuns ao Aplicar Perfume Masculino que Reduzem a Projeção na Pele</h1>
+            
+            
+
+            <div class="post-meta" style="margin-top: 1rem; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); padding: 1rem 0; max-width: 760px; margin-left: auto; margin-right: auto;">
+                
+                    <div style="display: flex; align-items: center; gap: 0.5rem; justify-content: center;">
+                        
+                            <i class="bi bi-person-circle" style="font-size: 2rem; color: var(--text-muted);"></i>
+                        
+                        <span style="font-weight: 700; color: var(--text-main);">Por <a href="/autor/ana-beatriz/" style="color: var(--accent-color);">Ana Beatriz</a></span>
+                    </div>
+                
+                <div style="display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1rem; flex: 1 1 auto;">
+                    <time datetime="2026-12-04" style="color: var(--text-muted);">
+                        04/12/2026 00:00
+                    </time>
+                    <div style="display: flex; gap: 15px; font-size: 1.3rem; color: var(--accent-color);">
+                        
+                        
+                        
+                        
+                        
+                        
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        
+            <figure class="post-featured-image">
+                <img src="/static/uploads/erros-comuns-ao-aplicar-perfume-masculino-que-reduzem-a-projecao-na-pele.webp?v=1795791251" alt="Erros Comuns ao Aplicar Perfume Masculino que Reduzem a Projeção na Pele">
+            </figure>
+        
+
+        
+
+        <div class="post-content">
+            <p>A escolha de uma fragr&acirc;ncia marcante &eacute; apenas o primeiro passo para causar uma boa impress&atilde;o. A forma como o perfume &eacute; aplicado influencia diretamente na sua <strong>durabilidade</strong> e na intensidade com que ele se manifesta ao redor da pessoa, conhecido como <strong>proje&ccedil;&atilde;o</strong>. Muitos homens investem em fragr&acirc;ncias sofisticadas, mas acabam cometendo equ&iacute;vocos simples que comprometem o efeito desejado. Isso faz com que o aroma fique quase impercept&iacute;vel para quem est&aacute; pr&oacute;ximo, diminuindo o impacto que poderia ser causado.</p>
+<p>Entender os erros mais comuns na aplica&ccedil;&atilde;o do <a href="https://goldglow.com.br/collections/perfumes-masculinos" target="_blank" rel="noopener">perfume masculino</a> &eacute; fundamental para garantir que a fragr&acirc;ncia se destaque e permane&ccedil;a agrad&aacute;vel durante horas. A seguir, veja quais s&atilde;o os deslizes mais frequentes e como evit&aacute;-los para obter o m&aacute;ximo desempenho da sua ess&ecirc;ncia.</p>
+<h2>A Import&acirc;ncia Da Proje&ccedil;&atilde;o Na Fragr&acirc;ncia</h2>
+<p>Antes de analisar os erros, &eacute; vital compreender o que significa <strong>proje&ccedil;&atilde;o</strong> no universo das fragr&acirc;ncias. Esse termo refere-se &agrave; dist&acirc;ncia que o aroma alcan&ccedil;a a partir da pele da pessoa que o utiliza. Uma boa proje&ccedil;&atilde;o garante que o perfume seja percebido sem que seja necess&aacute;rio chegar muito perto, contribuindo para uma presen&ccedil;a olfativa marcante.</p>
+<p>A proje&ccedil;&atilde;o est&aacute; diretamente ligada &agrave; qu&iacute;mica da fragr&acirc;ncia, &agrave; concentra&ccedil;&atilde;o dos compostos e &agrave; forma como o perfume interage com a pele. No entanto, mesmo a melhor composi&ccedil;&atilde;o pode perder seu potencial se a aplica&ccedil;&atilde;o for feita de maneira inadequada.</p>
+<h2>Erro 1: Aplicar O Perfume Nas M&atilde;os</h2>
+<p>Um dos h&aacute;bitos mais comuns que prejudicam a proje&ccedil;&atilde;o &eacute; o uso das m&atilde;os como intermedi&aacute;rias para espalhar o perfume. Ap&oacute;s borrifar o l&iacute;quido nos pulsos ou nas palmas, muitas pessoas esfregam as m&atilde;os, acreditando que isso ajuda a distribuir melhor a fragr&acirc;ncia. Na verdade, esse gesto <strong>quebra as mol&eacute;culas arom&aacute;ticas</strong>, alterando sua estrutura e reduzindo significativamente a intensidade e a dura&ccedil;&atilde;o do cheiro.</p>
+<p>Al&eacute;m disso, as m&atilde;os s&atilde;o &aacute;reas que entram em contato constante com objetos e superf&iacute;cies, o que pode acelerar o desgaste do perfume e diminuir sua proje&ccedil;&atilde;o.</p>
+<h3>Como Evitar Esse Erro</h3>
+<p>A recomenda&ccedil;&atilde;o &eacute; aplicar o perfume diretamente nas &aacute;reas desejadas e evitar esfregar. Deixe que o l&iacute;quido seque naturalmente na pele para preservar as caracter&iacute;sticas originais da fragr&acirc;ncia.</p>
+<h2>Erro 2: Aplicar Em &Aacute;reas Secas Ou Ressecadas</h2>
+<p>A hidrata&ccedil;&atilde;o da pele influencia diretamente na fixa&ccedil;&atilde;o e na proje&ccedil;&atilde;o do perfume. &Aacute;reas secas tendem a absorver e dissipar a fragr&acirc;ncia rapidamente, fazendo com que o aroma se perca em pouco tempo.</p>
+<p>Homens que n&atilde;o hidratam a pele antes da aplica&ccedil;&atilde;o do perfume podem perceber que a ess&ecirc;ncia n&atilde;o dura tanto quanto gostariam, al&eacute;m de ter uma proje&ccedil;&atilde;o bastante limitada.</p>
+<h3>Dica para Melhorar a Fixa&ccedil;&atilde;o</h3>
+<p>Investir em um bom hidratante sem cheiro ou com fragr&acirc;ncia compat&iacute;vel antes de aplicar o perfume &eacute; uma maneira simples de aumentar a durabilidade e a intensidade do aroma. A pele bem hidratada funciona como uma esp&eacute;cie de "base" para o perfume, ajudando a fixar as mol&eacute;culas arom&aacute;ticas por mais tempo.</p>
+<h2>Erro 3: Aplicar Em Excesso</h2>
+<p>Embora possa parecer contradit&oacute;rio, usar uma quantidade muito grande de perfume pode prejudicar a proje&ccedil;&atilde;o. Quando aplicado em excesso, o perfume se torna enjoativo e desconfort&aacute;vel para quem est&aacute; ao redor, o que faz com que as pessoas evitem chegar perto para sentir a fragr&acirc;ncia.</p>
+<p>Outro problema &eacute; que o excesso de perfume pode se tornar oleoso na pele, o que interfere na evapora&ccedil;&atilde;o natural dos compostos e pode at&eacute; causar irrita&ccedil;&otilde;es.</p>
+<h3>Quantidade Ideal</h3>
+<p>A aplica&ccedil;&atilde;o recomendada para a maioria das fragr&acirc;ncias est&aacute; entre 2 a 4 borrifadas, dependendo da concentra&ccedil;&atilde;o do produto (Eau de Toilette, Eau de Parfum, etc.) e do ambiente onde ser&aacute; usado. O segredo &eacute; encontrar o equil&iacute;brio para que a presen&ccedil;a seja notada, mas sem exageros.</p>
+<h2>Erro 4: Escolher Locais Ineficientes Para Aplica&ccedil;&atilde;o</h2>
+<p>Nem todas as partes do corpo s&atilde;o igualmente indicadas para aplicar o perfume. Muitas vezes, a escolha errada dos pontos faz com que a fragr&acirc;ncia se dissipe rapidamente ou que a proje&ccedil;&atilde;o seja muito fraca.</p>
+<p>&Aacute;reas com pouca circula&ccedil;&atilde;o sangu&iacute;nea e baixa temperatura tendem a n&atilde;o ajudar a liberar o aroma com a intensidade desejada.</p>
+<h3>Pontos Estrat&eacute;gicos para Aplica&ccedil;&atilde;o</h3>
+<p>Para maximizar a proje&ccedil;&atilde;o, o ideal &eacute; aplicar o perfume em regi&otilde;es onde a pele &eacute; mais quente e os vasos sangu&iacute;neos est&atilde;o mais pr&oacute;ximos da superf&iacute;cie, como:</p>
+<p>- Pulsos</p>
+<p>- Pesco&ccedil;o (laterais e atr&aacute;s das orelhas)</p>
+<p>- Peito</p>
+<p>- Interior dos cotovelos</p>
+<p>A temperatura dessas &aacute;reas ajuda a ativar as mol&eacute;culas do perfume, potencializando a libera&ccedil;&atilde;o da fragr&acirc;ncia.</p>
+<h2>Erro 5: Aplicar Ap&oacute;s O Banho Com Pele Ainda Molhada</h2>
+<p>A aplica&ccedil;&atilde;o do perfume com a pele molhada pode comprometer a fixa&ccedil;&atilde;o e a proje&ccedil;&atilde;o. A &aacute;gua interfere na absor&ccedil;&atilde;o dos compostos arom&aacute;ticos, fazendo com que o perfume seja dilu&iacute;do e evaporado mais rapidamente.</p>
+<p>Esse erro &eacute; comum, pois muitas pessoas t&ecirc;m o h&aacute;bito de aplicar a fragr&acirc;ncia logo ap&oacute;s o banho, quando a pele ainda est&aacute; &uacute;mida.</p>
+<h3>Melhor Momento para Aplicar</h3>
+<p>A pele deve estar completamente seca para receber a aplica&ccedil;&atilde;o. O momento ideal &eacute; alguns minutos ap&oacute;s o banho, quando a pele j&aacute; absorveu a umidade e est&aacute; limpa, pronta para receber a fragr&acirc;ncia.</p>
+<h2>Erro 6: Guardar O Perfume Em Locais Inadequados</h2>
+<p>Apesar de parecer um detalhe menor, o armazenamento do perfume &eacute; crucial para manter sua qualidade e capacidade de proje&ccedil;&atilde;o. Expor a fragr&acirc;ncia &agrave; luz direta, calor excessivo ou mudan&ccedil;as bruscas de temperatura pode alterar sua composi&ccedil;&atilde;o qu&iacute;mica.</p>
+<p>O perfume exposto a essas condi&ccedil;&otilde;es pode perder a intensidade e a complexidade do aroma, afetando diretamente a experi&ecirc;ncia olfativa.</p>
+<h3>Condi&ccedil;&otilde;es Ideais de Armazenamento</h3>
+<p>Para preservar a fragr&acirc;ncia, mantenha o frasco guardado em local fresco, seco e ao abrigo da luz solar. Evitar banheiros ou locais &uacute;midos tamb&eacute;m contribui para a longevidade do produto.</p>
+<h2>Erro 7: N&atilde;o Considerar O Tipo De Pele</h2>
+<p>Cada pele reage de maneira diferente &agrave;s fragr&acirc;ncias devido a fatores como pH, oleosidade e temperatura corporal. Algumas peles absorvem mais r&aacute;pido o perfume, enquanto outras mant&ecirc;m o aroma por mais tempo.</p>
+<p>Ignorar essas diferen&ccedil;as pode levar a expectativas frustradas quanto &agrave; proje&ccedil;&atilde;o da fragr&acirc;ncia.</p>
+<h3>Como Ajustar a Aplica&ccedil;&atilde;o</h3>
+<p>Homens com pele muito seca podem precisar reaplicar o perfume com mais frequ&ecirc;ncia ou utilizar produtos complementares, como hidratantes perfumados. J&aacute; aqueles com pele oleosa devem ter cuidado para n&atilde;o exagerar na quantidade, pois a oleosidade pode alterar o cheiro original.</p>
+<h2>Erro 8: Misturar Perfumes Diferentes</h2>
+<p>Combinar mais de uma fragr&acirc;ncia ao mesmo tempo pode causar uma mistura n&atilde;o harmoniosa, que compromete a proje&ccedil;&atilde;o e at&eacute; a percep&ccedil;&atilde;o do aroma desejado.</p>
+<p>Al&eacute;m disso, a sobreposi&ccedil;&atilde;o pode fazer com que as mol&eacute;culas se neutralizem ou se alterem, reduzindo a intensidade do cheiro.</p>
+<h3>Recomenda&ccedil;&atilde;o</h3>
+<p>Prefira usar um &uacute;nico perfume por vez. Se desejar mudar a fragr&acirc;ncia, espere pelo menos algumas horas para que o cheiro anterior desapare&ccedil;a completamente da pele.</p>
+<h2>Erro 9: Aplica&ccedil;&atilde;o Em Roupas</h2>
+<p>Embora muitas pessoas apliquem perfume diretamente nas roupas para evitar contato com a pele, essa pr&aacute;tica pode prejudicar a proje&ccedil;&atilde;o. O tecido absorve o aroma de forma diferente, e o perfume n&atilde;o se dispersa com a mesma naturalidade que na pele.</p>
+<p>Al&eacute;m disso, alguns perfumes podem manchar tecidos delicados.</p>
+<h3>Melhor Pr&aacute;tica</h3>
+<p>A aplica&ccedil;&atilde;o deve ser feita preferencialmente na pele, em pontos estrat&eacute;gicos. Caso queira perfumar as roupas, borrife o perfume a uma dist&acirc;ncia consider&aacute;vel e com modera&ccedil;&atilde;o.</p>
+<h2>Erro 10: Ignorar O Ambiente E A Ocasi&atilde;o</h2>
+<p>O ambiente onde a fragr&acirc;ncia ser&aacute; utilizada influencia na percep&ccedil;&atilde;o da proje&ccedil;&atilde;o. Perfumes muito fortes podem ser desconfort&aacute;veis em locais fechados ou ambientes de trabalho, enquanto aromas muito suaves podem passar despercebidos em eventos ao ar livre.</p>
+<p>Desconsiderar esses fatores pode levar a uma aplica&ccedil;&atilde;o inadequada e, consequentemente, a uma proje&ccedil;&atilde;o insatisfat&oacute;ria.</p>
+<h3>Adapte o Uso</h3>
+<p>Escolha fragr&acirc;ncias e quantidades adequadas ao contexto para garantir que o perfume seja notado da forma correta, sem causar inc&ocirc;modo.</p>
+<p>---</p>
+<h2>Conclus&atilde;o</h2>
+<p>Maximizar a proje&ccedil;&atilde;o da fragr&acirc;ncia vai muito al&eacute;m da escolha do perfume. Detalhes simples na aplica&ccedil;&atilde;o, cuidados com a pele e aten&ccedil;&atilde;o ao ambiente podem transformar completamente a experi&ecirc;ncia olfativa. Evitar os erros comuns mencionados ajuda a garantir que o aroma se destaque, permane&ccedil;a agrad&aacute;vel por mais tempo e cause a impress&atilde;o desejada. Com pequenas mudan&ccedil;as nos h&aacute;bitos, &eacute; poss&iacute;vel valorizar ainda mais a ess&ecirc;ncia escolhida e aumentar a confian&ccedil;a no uso di&aacute;rio.</p>
+        </div>
+
+        
+    </article>
+</main>
+
+<footer class="gs-footer">
+    <div class="container">
+        <div class="gs-footer__social">
+            
+            
+            
+            
+        </div>
+        
+        <ul class="gs-footer__menu">
+            
+        </ul>
+        
+        
+        <div class="gs-footer__copyright">
+            <p>@2026</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Carrossel nativo simplificado (substituto das chamadas de script originais caso tenha blocos CMS)
+    document.addEventListener('DOMContentLoaded', function() {
+        document.body.addEventListener('click', function(e) {
+            const btnPrev = e.target.closest('.btn-carousel-prev');
+            if (btnPrev) {
+                const wrapper = btnPrev.closest('div[id^="carrossel-"]');
+                const track = wrapper.querySelector('.dsc-track');
+                const item = track.querySelector('.dsc-item');
+                if (track && item) {
+                    const scrollAmount = item.offsetWidth + 20;
+                    if (track.scrollLeft <= 5) { track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' }); } 
+                    else { track.scrollBy({ left: -scrollAmount, behavior: 'smooth' }); }
+                }
+                return;
+            }
+            const btnNext = e.target.closest('.btn-carousel-next');
+            if (btnNext) {
+                const wrapper = btnNext.closest('div[id^="carrossel-"]');
+                const track = wrapper.querySelector('.dsc-track');
+                const item = track.querySelector('.dsc-item');
+                if (track && item) {
+                    const scrollAmount = item.offsetWidth + 20;
+                    if (track.scrollLeft + track.offsetWidth >= track.scrollWidth - 5) { track.scrollTo({ left: 0, behavior: 'smooth' }); } 
+                    else { track.scrollBy({ left: scrollAmount, behavior: 'smooth' }); }
+                }
+                return;
+            }
+        });
+    });
+</script>
+</body>
+</html>
